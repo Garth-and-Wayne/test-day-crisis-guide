@@ -170,17 +170,29 @@ input,select,textarea{border-radius:0}
 .vplay:hover .pbtn{transform:scale(1.08)}
 .vlen{position:absolute;right:12px;bottom:12px;background:#000c;color:#fff;font-size:14px;padding:2px 8px}
 @media(max-width:820px){.vid{grid-template-columns:minmax(0,1fr)}.vframe{box-shadow:8px 8px 0 var(--c)}}
+.cal{margin-top:24px;border:1px solid var(--line);background:var(--bg)}
+.cal iframe{display:block;width:100%;height:700px;border:0}
+.calph{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:0}
+.calph aside{background:var(--s);color:#fff;padding:28px}
+.calph aside b{display:block;font-family:"Anton SC",Impact,sans-serif;font-weight:400;font-size:24px;letter-spacing:.02em;margin:10px 0 6px}
+.calph aside p{color:#cfd6ea;margin:6px 0;font-size:15px}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:24px}
+.days div{display:grid;gap:8px;align-content:start}
+.days h4{margin:0 0 4px;font-size:14px;text-align:center}
+.days span{display:block;text-align:center;padding:10px 4px;border:2px solid var(--acc);color:var(--acc);font-weight:700;font-size:14px;white-space:nowrap}
+.calnote{grid-column:1/-1;padding:0 24px 22px}
+@media(max-width:760px){.calph{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:repeat(3,minmax(0,1fr))}.days div:nth-child(n+4){display:none}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Porter Leadership Group</b><a href="#sim">Scenarios</a><a href="#event">Event</a><a href="#book">Book</a><a href="#services">Workshops</a><a href="#check">Readiness</a><a href="#about">About</a><a href="#watch">Video</a><a href="#contact">Contact</a></div></nav>
+<nav><div class="wrap"><b>Porter Leadership Group</b><a href="#sim">Scenarios</a><a href="#event">Event</a><a href="#book">Book</a><a href="#services">Workshops</a><a href="#about">About</a><a href="#watch">Video</a><a href="#schedule">Schedule</a><a href="#contact">Contact</a></div></nav>
 
 <header class="hero band"><div class="wrap">
   <div>
     <h1>Great test days don't happen by accident.</h1>
     <p class="tagline">No panic. Just protocol.</p>
     <p class="lede">Porter Leadership Group helps K–12 school and district leaders turn test administrator training into real-world readiness, so test day runs on a plan instead of on adrenaline.</p>
-    <div class="btns"><a class="btn" href="#contact">Book a Game Plan Session</a><a class="btn ghost" href="#sim">Try a crisis scenario</a></div>
+    <div class="btns"><a class="btn" href="#schedule">Book a Game Plan Session</a><a class="btn ghost" href="#sim">Try a crisis scenario</a></div>
     <a class="bookcard" href="#book"><img src="../img/cover.jpg" alt="" width="56" height="80"><span><b>The Test Day Crisis Guide</b>Paperback, hardcover and Kindle</span></a>
   </div>
   <div class="ring" role="img" aria-label="A countdown ring showing the phases of test season">
@@ -241,7 +253,7 @@ input,select,textarea{border-radius:0}
   <h2>Workshops and consulting</h2>
   <div class="svc">
     <article><span class="tag">For every adult in the building</span><h3>Workshops &amp; virtual training</h3><p>Research-based, scenario-driven test day professional development, in person or online, so every adult runs the same playbook.</p><ul><li>Self-paced video modules</li><li>Proctor and coordinator tracks</li><li>Ready-to-use checklists and scripts</li></ul><p><span class="ph">Module list and pricing are draft ideas</span></p><a class="btn" href="#contact">Ask about a workshop</a></article>
-    <article><span class="tag">For districts and leadership teams</span><h3>Consulting</h3><p>Customized support for districts and leadership teams preparing for state assessments and national exams.</p><ul><li>Testing plan review and gap report</li><li>On-site or virtual leadership sessions</li><li>Season-long support through the debrief</li></ul><p><span class="ph">Engagement options to confirm; pricing on request</span></p><a class="btn" href="#contact">Book a Game Plan Session</a></article>
+    <article><span class="tag">For districts and leadership teams</span><h3>Consulting</h3><p>Customized support for districts and leadership teams preparing for state assessments and national exams.</p><ul><li>Testing plan review and gap report</li><li>On-site or virtual leadership sessions</li><li>Season-long support through the debrief</li></ul><p><span class="ph">Engagement options to confirm; pricing on request</span></p><a class="btn" href="#schedule">Book a Game Plan Session</a></article>
   </div>
 </div></section>
 
@@ -267,7 +279,7 @@ input,select,textarea{border-radius:0}
     <h2>Watch Taylor in action</h2>
     <p>From Taylor's YouTube channel: <em>Weekly Memo, September 8, 2024</em>. A look at how Taylor talks with school teams about the week ahead.</p>
     <p><span class="ph">Sample video: swap in a short intro or test day tip clip</span></p>
-    <div class="btns"><a class="btn" href="#contact">Book a Game Plan Session</a><a class="btn ghost" href="https://www.youtube.com/watch?v=4PDaONoS1ns">Watch on YouTube</a></div>
+    <div class="btns"><a class="btn" href="#schedule">Book a Game Plan Session</a><a class="btn ghost" href="https://www.youtube.com/watch?v=4PDaONoS1ns">Watch on YouTube</a></div>
   </div>
 </div></section>
 
@@ -279,6 +291,12 @@ input,select,textarea{border-radius:0}
     <div class="btns"><a class="btn" href="#contact">Notify me at launch</a></div>
   </div>
   <div class="eps"><div><i></i>The first ten minutes of test day</div><div><i></i>When the fire alarm goes off mid-session</div><div><i></i>Building a testing team that isn't just the counselor</div></div>
+</div></section>
+
+<section id="schedule" class="band"><div class="wrap">
+  <h2>Pick a time for your Game Plan Session</h2>
+  <p style="max-width:40em">Choose a time that works for your team. Prefer to write first? <a href="#contact" style="color:var(--acc);font-weight:600">Send a message instead</a>.</p>
+  <div class="cal" id="cal"></div>
 </div></section>
 
 <section id="contact" class="band tl"><div class="wrap contact">
@@ -294,7 +312,7 @@ input,select,textarea{border-radius:0}
 </div></section>
 
 <footer><div class="wrap"><span>© 2026 Porter Leadership Group · <a href="mailto:taylor@porterleadershipgroup.com">taylor@porterleadershipgroup.com</a></span><a href="../directions.html">See other prototype directions</a></div></footer>
-<a class="mbar" id="mbar" href="#contact">Book a Game Plan Session</a>
+<a class="mbar" id="mbar" href="#schedule">Book a Game Plan Session</a>
 
 <script>{
 const P=[
@@ -316,7 +334,7 @@ document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();do
 {const SC=[{"k": "Technology", "q": "Twenty minutes into an online test, half the devices in Room 12 freeze.", "o": [["Have students restart their devices and keep going on their own.", 0, "Restarting without guidance can lose responses or break security rules. Students shouldn't be troubleshooting during a secure test."], ["Pause, keep students seated and quiet, note the time and devices, and bring in the testing coordinator to follow the vendor's and state's procedures.", 1, "That's it. Protect the testing environment first, document what happened, then follow the official recovery process."], ["Send everyone back to class and plan to retest another day.", 0, "Ending the session on your own can create a testing irregularity. Rescheduling is a call for the coordinator under the official procedures."]]}, {"k": "Safety", "q": "The fire alarm goes off in the middle of a timed section.", "o": [["Ask students to finish the question they're on, then evacuate.", 0, "Safety always comes first. No test question is worth a delay in evacuating."], ["Collect every booklet one by one before anyone leaves the room.", 0, "Collecting materials slows the evacuation. Securing materials matters, but never at the expense of student safety."], ["Evacuate right away with the roster, secure the room as you leave if you can, and write down the exact time testing stopped.", 1, "Right. Get everyone out safely, account for every student, then document so the coordinator can handle the irregularity."]]}, {"k": "Accommodations", "q": "A student with an extended-time accommodation is seated in a standard room as testing is about to start.", "o": [["Let them start now and sort out the accommodation afterwards.", 0, "An accommodation missed during testing usually can't be fixed afterwards, and it can affect the student's score and rights."], ["Before testing begins, move the student to the correct setting and let the coordinator know.", 1, "Yes. Catch it before the clock starts, and record the change so the accommodation is delivered as planned."], ["Tell the student to work quickly and do their best.", 0, "That denies a required accommodation. Matching accommodations to rooms and staff ahead of time prevents this moment."]]}, {"k": "Proctors", "q": "A proctor realizes they read the directions for the wrong section.", "o": [["Stop, report it to the testing coordinator right away, and document exactly what happened.", 1, "Exactly. Quick, honest reporting turns a mistake into a manageable irregularity instead of a bigger problem later."], ["Quietly correct it and say nothing, since no harm was done.", 0, "Unreported mistakes damage trust when they surface later, and they often do. Reporting protects the proctor and the school."], ["Ignore it. Most students probably weren't listening anyway.", 0, "Directions affect how students test. It needs to be reported and handled under the official procedures."]]}, {"k": "Families", "q": "A parent arrives at the front office demanding to pull their child out mid-test.", "o": [["Walk the parent straight to the testing room to get their child.", 0, "Interrupting a testing room affects every student in it. Keep the conversation away from testing areas."], ["Listen calmly away from the testing area, follow your district's policy with the coordinator, and document the outcome.", 1, "Right. A calm, policy-based response protects the student, the other test takers and the school."], ["Tell the parent they have to wait until testing ends, no exceptions.", 0, "A flat refusal can escalate things. Families deserve a clear, respectful explanation based on your actual policy."]]}],box=document.getElementById('simbox');let i=0,score=0;
 const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function dots(){return '<div class="dots">'+SC.map((_,j)=>'<i class="'+(j<i?'d':'')+'"></i>').join('')+'</div>'}
-function show(){if(i>=SC.length){box.innerHTML='<div class="end"><div class="big">'+score+' / '+SC.length+'</div><h3>'+(score===SC.length?'You run a calm test day.':score>=3?'Solid instincts, with a few gaps.':'Test day could catch your team off guard.')+'</h3><p>These are the moments <em>The Test Day Crisis Guide</em> prepares school leaders and proctors for.</p><div class="btns"><a class="btn" href="#contact">Book a Game Plan Session</a><a class="btn ghost" href="#book">Get the book</a><button class="btn ghost" id="again" type="button">Try again</button></div></div>';document.getElementById('again').onclick=()=>{i=0;score=0;show()};return}
+function show(){if(i>=SC.length){box.innerHTML='<div class="end"><div class="big">'+score+' / '+SC.length+'</div><h3>'+(score===SC.length?'You run a calm test day.':score>=3?'Solid instincts, with a few gaps.':'Test day could catch your team off guard.')+'</h3><p>These are the moments <em>The Test Day Crisis Guide</em> prepares school leaders and proctors for.</p><div class="btns"><a class="btn" href="#schedule">Book a Game Plan Session</a><a class="btn ghost" href="#book">Get the book</a><button class="btn ghost" id="again" type="button">Try again</button></div></div>';document.getElementById('again').onclick=()=>{i=0;score=0;show()};return}
 const s=SC[i];box.innerHTML='<div class="meta"><span>Scenario '+(i+1)+' of '+SC.length+' · <b>'+esc(s.k)+'</b></span>'+dots()+'</div><h3>'+esc(s.q)+'</h3><div class="opts">'+s.o.map((o,j)=>'<button type="button" data-j="'+j+'"><i>'+'ABC'[j]+'</i><span>'+esc(o[0])+'</span></button>').join('')+'</div><div id="fbx"></div>'}
 box.addEventListener('click',e=>{const b=e.target.closest('.opts button');if(b&&!b.disabled){const s=SC[i],o=s.o[+b.dataset.j];if(o[1])score++;
 box.querySelectorAll('.opts button').forEach((x,j)=>{x.disabled=true;if(s.o[j][1])x.classList.add('ok')});if(!o[1])b.classList.add('no');
@@ -333,6 +351,12 @@ ck.addEventListener('change',upd);upd();}
 const mb=document.getElementById('mbar'),ct=document.getElementById('contact');if('IntersectionObserver' in window){const io2=new IntersectionObserver(es=>es.forEach(x=>mb.classList.toggle('hide',x.isIntersecting)),{threshold:.1});io2.observe(ct)}}
 
 {const b=document.getElementById('vplay');if(b)b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/4PDaONoS1ns?autoplay=1&rel=0';f.title='Weekly Memo, September 8, 2024';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;document.getElementById('vframe').replaceChildren(f)})}
+
+{/* Paste Taylor's Calendly link here, for example https://calendly.com/porterleadership/game-plan */
+const CALENDLY='';const c=document.getElementById('cal');
+if(CALENDLY){const f=document.createElement('iframe');f.src=CALENDLY+(CALENDLY.includes('?')?'&':'?')+'hide_gdpr_banner=1&primary_color=2f3c67';f.title='Schedule a Game Plan Session';f.loading='lazy';c.replaceChildren(f)}
+else{const d=['Mon','Tue','Wed','Thu','Fri'],t=[['9:00 AM','1:30 PM'],['10:00 AM','2:00 PM','3:30 PM'],['9:30 AM','11:00 AM'],['1:00 PM','2:30 PM'],['10:30 AM']];
+c.innerHTML='<div class="calph"><aside><span class="ph" style="background:#ffffff1a;color:#f7de05">Preview</span><b>Game Plan Session</b><p>With Dr. Taylor Porter</p><p>Video call</p></aside><div><div class="days">'+d.map((x,i)=>'<div><h4>'+x+'</h4>'+t[i].map(y=>'<span>'+y+'</span>').join('')+'</div>').join('')+'</div><p class="calnote"><span class="ph">Sample times. This becomes Taylor\'s live Calendly booking calendar once the link is added.</span></p></div></div>'}}
 </script>
 </body>
 </html>
