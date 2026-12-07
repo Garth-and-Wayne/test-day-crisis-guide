@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Day Command Center</title>
+<meta name="claude:search" content="Prototype website for an education consulting brand built around the book The Test Day Crisis Guide. A countdown ring and an interactive test-season timeline lead into the book, an online training course, district consulting and an upcoming podcast. Deep slate blue with a signal coral accent, like a calm operations room.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm under pressure, an operations lead with a plan
+   IDEA: a mission-control countdown for the testing window
+   PICTURE: a large countdown ring split into the phases of test season
+   COLOUR and TYPE: slate blue field, ice white, signal coral; Sora throughout
+   LAYOUT: full-bleed slate hero with ring, interactive timeline, white service panels */
+:root{color-scheme:light dark;--s:#13304b;--s2:#0c2236;--ice:light-dark(#eef4f9,#0f1b27);--bg:light-dark(#fff,#0b1620);--ink:light-dark(#13212e,#e6eef5);--c:#ff5b3a;--muted:light-dark(#4c5f70,#9fb2c3);--line:light-dark(#d5e1eb,#22384c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Sora,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0 0 .45em;font-weight:800}
+h1{font-size:clamp(36px,5.4vw,60px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:20px}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}
+.wrap{max-width:1200px;margin:auto}
+nav{position:sticky;top:0;z-index:5;background:var(--s2);color:#fff}
+nav .wrap{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding:14px max(5vw,16px)}
+nav b{margin-inline-end:auto;display:flex;align-items:center;gap:10px}
+nav b::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px #ff5b3a44}
+nav a{text-decoration:none;opacity:.85;padding:8px 0}nav a:hover{opacity:1;color:#ffb3a3}
+.hero{background:radial-gradient(circle at 75% 40%,#1d4569,var(--s) 55%,var(--s2));color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.lede{font-size:19px;color:#cfe0ee;max-width:32em}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:10px;font-weight:600;text-decoration:none;background:var(--c);color:#fff;border:2px solid var(--c)}
+.btn.ghost{background:transparent;border-color:currentColor}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.ring{position:relative;aspect-ratio:1;max-width:460px;width:100%;margin:auto}
+.ring svg{width:100%;height:100%;display:block}
+.ring .mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .mid b{font-size:clamp(44px,7vw,80px);line-height:1}
+.ring .mid span{color:#cfe0ee;font-size:14px}
+.ph{display:inline-block;background:light-dark(#ffe9e4,#3a1e18);color:light-dark(#a1301a,#ffb7a6);font-size:13px;font-weight:600;padding:3px 10px;border-radius:6px;margin:4px 0}
+.hero .ph{background:#ffffff1a;color:#ffc9bc}
+.tl{background:var(--ice)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.tabs button{font:600 15px Sora;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--s);border-color:var(--s);color:#fff}
+.panel{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:28px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,36px)}
+.panel .when{font-size:clamp(34px,4vw,48px);font-weight:800;color:var(--c);line-height:1}
+.panel ul{margin:0;padding-left:20px}.panel li{margin:6px 0}
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,280px);gap:clamp(24px,5vw,72px);align-items:center}
+.cover{aspect-ratio:2/3;border-radius:4px 12px 12px 4px;background:linear-gradient(160deg,#1d4569,var(--s2));color:#fff;padding:26px 22px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 50px -20px #0c223680;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;right:-40%;bottom:-20%;width:110%;aspect-ratio:1;border-radius:50%;border:14px solid var(--c);opacity:.9}
+.cover strong{font-size:30px;line-height:1.05;position:relative;z-index:1}
+.cover small{position:relative;z-index:1;opacity:.8}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;margin-top:28px}
+.svc article{border:1px solid var(--line);border-radius:18px;padding:28px;background:var(--bg)}
+.svc .tag{font-size:13px;font-weight:600;color:var(--c)}
+.svc ul{padding-left:20px;margin:10px 0 0}
+.pod{background:var(--s);color:#fff;border-radius:22px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center;padding:clamp(24px,4vw,52px)}
+.pod .ph{background:#ffffff1a;color:#ffc9bc}
+.eps{display:grid;gap:10px}
+.eps div{background:#ffffff12;border-radius:12px;padding:14px 16px;display:flex;gap:14px;align-items:center}
+.eps i{width:38px;height:38px;flex:none;border-radius:50%;background:var(--c);display:grid;place-items:center;font-style:normal}
+.eps i::before{content:"";border-left:12px solid #fff;border-block:8px solid transparent;margin-left:3px}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px}
+form{display:grid;gap:14px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,select,textarea{font:16px Sora,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:48px}
+form button{font:600 16px Sora;min-height:48px;border-radius:10px;border:0;background:var(--c);color:#fff;cursor:pointer;justify-self:start;padding:0 28px}
+footer{background:var(--s2);color:#b9cbdb;padding:28px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+@media(max-width:820px){.hero .wrap,.book,.pod,.contact,.panel{grid-template-columns:minmax(0,1fr)}.cover{max-width:240px;order:-1}.ring{max-width:340px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#arc{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Test Day Crisis Guide</b><a href="#season">Test season</a><a href="#book">Book</a><a href="#services">Training &amp; consulting</a><a href="#podcast">Podcast</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero band"><div class="wrap">
+  <div>
+    <h1>Every test day is a mission. Run it like one.</h1>
+    <p class="lede">Taylor Porter gives school leaders a command-center mindset for state assessments, the SAT, the ACT and every exam in between, so test day runs on a plan instead of on adrenaline.</p>
+    <div class="btns"><a class="btn" href="#book">Read the guide</a><a class="btn ghost" href="#services">Plan your season</a></div>
+  </div>
+  <div class="ring" role="img" aria-label="A countdown ring showing the phases of test season">
+    <svg viewBox="0 0 200 200" id="rs"></svg>
+    <div class="mid"><b id="days">30</b><span>days to test day</span><span class="ph" style="margin-top:8px">Sample countdown</span></div>
+  </div>
+</div></header>
+
+<section id="season" class="band tl"><div class="wrap">
+  <h2>What ready looks like, phase by phase</h2>
+  <p style="max-width:42em;color:var(--muted)">A preview of how the guide, the training and the consulting fit across a testing season. Phase details are a starting outline for Taylor to refine.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="panel" role="tabpanel" id="panel"></div>
+</div></section>
+
+<section id="book" class="band"><div class="wrap book">
+  <div>
+    <h2><em>The Test Day Crisis Guide</em></h2>
+    <span class="ph">Placeholder description: swap in the official Amazon blurb</span>
+    <p>A resource for educators and school leaders who want to move from administering tests to being fully prepared for everything that comes with them. Keep it on the coordinator's desk, hand it to new administrators, and use it to build the plan your building runs on.</p>
+    <div class="btns"><a class="btn" href="https://www.amazon.com/dp/B0HFQRY41J">Buy on Amazon</a><a class="btn ghost" href="#contact">Order for your team</a></div>
+  </div>
+  <div class="cover" aria-label="Book cover placeholder"><small>Cover placeholder</small><strong>The Test Day Crisis Guide</strong><small>Taylor Porter</small></div>
+</div></section>
+
+<section id="services" class="band tl"><div class="wrap">
+  <h2>Training and consulting</h2>
+  <div class="svc">
+    <article><span class="tag">For every adult in the building</span><h3>Virtual training</h3><p>An online professional development course that prepares staff for testing, at their own pace and on the same playbook.</p><ul><li>Self-paced video modules</li><li>Proctor and coordinator tracks</li><li>Ready-to-use checklists and scripts</li></ul><p><span class="ph">Modules, price and launch date to come</span></p><a class="btn" href="#contact">Join the waitlist</a></article>
+    <article><span class="tag">For districts and leadership teams</span><h3>Consulting</h3><p>Customized support for districts and leadership teams preparing for state assessments and national exams.</p><ul><li>Testing plan review and gap report</li><li>On-site or virtual leadership sessions</li><li>Season-long support through the debrief</li></ul><p><span class="ph">Engagement options to confirm; pricing on request</span></p><a class="btn" href="#contact">Book a discovery call</a></article>
+  </div>
+</div></section>
+
+<section id="podcast" class="band"><div class="wrap pod">
+  <div>
+    <h2>The podcast is on the launch pad</h2>
+    <p style="color:#cfe0ee">Conversations, strategies and insights to help school leaders prepare their schools for the SAT, the ACT, state assessments and other standardized exams.</p>
+    <span class="ph">Episode ideas below are examples, not recorded shows</span>
+    <div class="btns"><a class="btn" href="#contact">Notify me at launch</a></div>
+  </div>
+  <div class="eps"><div><i></i>The first ten minutes of test day</div><div><i></i>When the fire alarm goes off mid-session</div><div><i></i>Building a testing team that isn't just the counselor</div></div>
+</div></section>
+
+<section id="contact" class="band tl"><div class="wrap contact">
+  <div><h2>Start your mission briefing</h2><p>Share where your school or district is in its testing season and Taylor will follow up.</p><span class="ph">Contact email and phone to come</span></div>
+  <form id="f">
+    <label>Name<input required autocomplete="name"></label>
+    <label>Role<select><option>Principal or assistant principal</option><option>Testing coordinator</option><option>District leader</option><option>Teacher</option><option>Other</option></select></label>
+    <label>Next test window<input placeholder="For example, April state assessments"></label>
+    <label>What would help most?<textarea rows="4"></textarea></label>
+    <button>Send</button><p id="ok" role="status"></p>
+  </form>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Taylor Porter · The Test Day Crisis Guide</span><a href="../index.html">See other prototype directions</a></div></footer>
+
+<script>{
+const P=[
+ {t:"30 days out",w:"T-30",d:"Build the plan",l:["Confirm testing calendar, rooms and rosters","Assign roles and backups for every room","Map accommodations to people and spaces","Train proctors on procedures and irregularities"]},
+ {t:"1 week out",w:"T-7",d:"Pressure-test it",l:["Walk through the day with the leadership team","Check devices, chargers and network load","Prepare substitute and absence coverage","Share a calm, clear message with families"]},
+ {t:"Morning of",w:"T-0",d:"Set the tone",l:["Staff huddle with the day's contacts and backups","Secure materials check-out","Arrival plan for late or anxious students","A single channel for problems as they happen"]},
+ {t:"During",w:"Live",d:"Handle the unexpected",l:["Follow the playbook for irregularities","Document incidents as they happen","Escalate early, not late","Keep testing rooms calm and protected"]},
+ {t:"After",w:"T+1",d:"Close out and learn",l:["Return and reconcile materials","Complete required reports","Debrief with staff while it's fresh","Update the plan for next year"]}];
+const tabs=document.getElementById('tabs'),panel=document.getElementById('panel');
+function show(i){[...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));const p=P[i];panel.innerHTML=`<div><div class="when">${p.w}</div><h3 style="margin-top:10px">${p.d}</h3></div><ul>${p.l.map(x=>`<li>${x}</li>`).join('')}</ul>`;try{localStorage.setItem('tdcg-phase',i)}catch(e){}}
+tabs.innerHTML=P.map((p,i)=>`<button role="tab" id="t${i}">${p.t}</button>`).join('');
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.id.slice(1))});
+let s=0;try{s=+(localStorage.getItem('tdcg-phase')||0)}catch(e){}show(P[s]?s:0);
+const rs=document.getElementById('rs'),R=72,C=2*Math.PI*R,seg=C/5,gap=6;
+rs.innerHTML=`<circle cx="100" cy="100" r="${R}" fill="none" stroke="#ffffff14" stroke-width="14"/>`+P.map((p,i)=>`<circle cx="100" cy="100" r="${R}" fill="none" stroke="${i===0?'#ff5b3a':'#ffffff55'}" stroke-width="14" stroke-dasharray="${seg-gap} ${C}" stroke-dashoffset="${-i*seg}" transform="rotate(-90 100 100)" stroke-linecap="round"/>`).join('')+P.map((p,i)=>{const a=(i+.5)/5*2*Math.PI-Math.PI/2;return `<text x="${100+(R+19)*Math.cos(a)}" y="${100+(R+19)*Math.sin(a)+3}" fill="#cfe0ee" font-size="8.5" font-weight="600" text-anchor="middle" font-family="Sora">${p.w}</text>`}).join('');
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').textContent='Thanks! This is a prototype, so the form is not connected yet.'});
+}</script>
+</body>
+</html>

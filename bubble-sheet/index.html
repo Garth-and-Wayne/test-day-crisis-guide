@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Test Day Crisis Guide</title>
+<meta name="claude:search" content="Prototype website for an education consulting brand built around the book The Test Day Crisis Guide. Visitors read about the book, an online training course for school staff, consulting for districts, and an upcoming podcast. Styled like a #2 pencil and a fill-in-the-bubble answer sheet in yellow, graphite and pink.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+/* VOICE: upbeat, practical, a colleague who has run test day before
+   IDEA: a #2 pencil and a bubble answer sheet, every choice filled in
+   PICTURE: a giant answer sheet whose bubbles fill in to spell READY
+   COLOUR and TYPE: pencil yellow, graphite, eraser pink; Archivo Black + Archivo
+   LAYOUT: yellow hero band, white answer-sheet sections, graphite footer */
+:root{color-scheme:light dark;--y:#f7c62f;--g:light-dark(#232323,#f1efe9);--bg:light-dark(#fffdf6,#1a1a1a);--card:light-dark(#fff,#242424);--line:light-dark(#d9d3c2,#3a3a3a);--pink:#ef6f86;--muted:light-dark(#5b5750,#b8b3a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--g);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black",Archivo,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(40px,6vw,68px)}h2{font-size:clamp(30px,4vw,46px)}h3{font-size:22px}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1200px;margin:auto}
+nav{position:sticky;top:0;z-index:5;background:var(--y);color:#232323;border-bottom:3px solid #232323}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:12px max(5vw,16px)}
+nav b{font-family:"Archivo Black";font-size:18px;margin-inline-end:auto}
+nav a{text-decoration:none;font-weight:600;padding:8px 0}
+nav a:hover{text-decoration:underline 3px var(--pink)}
+.hero{background:var(--y);color:#232323}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.hero p.lede{font-size:20px;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:3px solid #232323;border-radius:999px;font-weight:800;text-decoration:none;background:#232323;color:#fff}
+.btn.alt{background:transparent;color:#232323}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.sheet{background:#fff;border:3px solid #232323;border-radius:18px;padding:22px;box-shadow:10px 10px 0 #232323;color:#232323}
+.sheet .hd{display:flex;justify-content:space-between;font-weight:800;font-size:14px;border-bottom:2px dashed #bbb;padding-bottom:10px;margin-bottom:14px}
+.row{display:grid;grid-template-columns:2.2em repeat(5,minmax(0,1fr));align-items:center;gap:8px;padding:5px 0}
+.row span{font-weight:800;font-size:14px}
+.bub{aspect-ratio:1;border:2.5px solid #232323;border-radius:50%;display:grid;place-items:center;font-size:clamp(11px,1.4vw,15px);font-weight:800}
+.bub.on{background:#232323;color:var(--y);animation:fill .5s both}
+@keyframes fill{from{background:transparent;color:#232323}}
+@media(prefers-reduced-motion:reduce){.bub.on{animation:none}html{scroll-behavior:auto}}
+.ph{display:inline-block;background:light-dark(#ffe6ec,#4a2730);color:light-dark(#8a2338,#ffc1cd);font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;margin:4px 0}
+.book{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.cover{aspect-ratio:2/3;border-radius:6px 14px 14px 6px;background:linear-gradient(90deg,#1c1c1c 0 7%,#2b2b2b 7% 8%,#232323 8%);color:#fff;padding:28px 24px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:16px 18px 0 var(--y),16px 18px 0 3px #232323}
+.cover strong{font-family:"Archivo Black";font-size:34px;line-height:1}
+.cover em{font-style:normal;color:var(--y);font-weight:800}
+.cover small{opacity:.8}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;margin-top:28px}
+.card{background:var(--card);border:2.5px solid var(--g);border-radius:18px;padding:24px}
+.card .q{display:flex;align-items:center;gap:10px;font-weight:800;margin-bottom:8px}
+.card .q i{width:30px;height:30px;border-radius:50%;background:var(--g);color:var(--bg);display:grid;place-items:center;font-style:normal;font-size:14px}
+ul.tick{list-style:none;padding:0;margin:12px 0 0}
+ul.tick li{padding-left:30px;position:relative;margin:8px 0}
+ul.tick li::before{content:"";position:absolute;left:0;top:.35em;width:16px;height:16px;border-radius:50%;background:var(--pink);border:2px solid var(--g)}
+.alt-band{background:light-dark(#f4efe0,#202020);border-block:3px solid var(--g)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0;margin-top:28px;border:2.5px solid var(--g);border-radius:18px;overflow:hidden}
+.steps div{padding:22px;border-inline-end:2.5px solid var(--g);background:var(--card)}
+.steps div:last-child{border:0}
+.steps b{display:block;font-family:"Archivo Black";font-size:15px;color:var(--pink);margin-bottom:6px}
+@media(max-width:700px){.steps div{border-inline-end:0;border-bottom:2.5px solid var(--g)}}
+.pod{background:#232323;color:#fff;border-radius:24px;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:32px;align-items:center}
+.wave{display:flex;gap:5px;align-items:center;height:120px}
+.wave i{flex:1;background:var(--y);border-radius:6px}
+.pod .ph{background:#4a2730;color:#ffc1cd}
+form{display:grid;gap:14px;max-width:640px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,select,textarea{font:16px Archivo,sans-serif;padding:12px 14px;border:2.5px solid var(--g);border-radius:12px;background:var(--card);color:var(--g);min-height:48px}
+button{font:800 16px Archivo;min-height:48px;border-radius:999px;border:3px solid var(--g);background:var(--y);color:#232323;cursor:pointer;justify-self:start;padding:0 28px}
+#ok{font-weight:600}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:48px}
+footer{background:#232323;color:#ddd;padding:28px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+@media(max-width:820px){.hero .wrap,.book,.pod,.contact{grid-template-columns:minmax(0,1fr)}.cover{max-width:260px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Test Day Crisis Guide</b><a href="#book">Book</a><a href="#training">Training</a><a href="#consulting">Consulting</a><a href="#podcast">Podcast</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero band"><div class="wrap">
+  <div>
+    <h1>Stop just giving the test. Start being ready for it.</h1>
+    <p class="lede">Taylor Porter helps schools and districts move from simply administering tests to being fully prepared for everything that comes with test day: the people, the logistics, and the surprises.</p>
+    <div class="btns"><a class="btn" href="#book">Get the book</a><a class="btn alt" href="#consulting">Bring Taylor to your district</a></div>
+  </div>
+  <div class="sheet" role="img" aria-label="An answer sheet with bubbles filled in to spell READY">
+    <div class="hd"><span>Test day readiness</span><span>Form A</span></div>
+    <div id="rows"></div>
+  </div>
+</div></header>
+
+<section id="book" class="band"><div class="wrap book">
+  <div class="cover" aria-label="Book cover placeholder"><small>Cover placeholder</small><strong>The <em>Test Day</em> Crisis Guide</strong><small>Taylor Porter</small></div>
+  <div>
+    <h2>The book every testing coordinator wishes they had last spring</h2>
+    <span class="ph">Placeholder description: swap in the official Amazon blurb</span>
+    <p><em>The Test Day Crisis Guide</em> is a resource for educators and school leaders who carry the weight of state assessments, the SAT, the ACT and every other standardized exam. It is written for the moments that do not go to plan, and for the planning that keeps those moments small.</p>
+    <ul class="tick"><li>For principals, assistant principals and testing coordinators</li><li>For teachers and proctors on the front line of test day</li><li>For district leaders building a calmer testing culture</li></ul>
+    <div class="btns"><a class="btn" href="https://www.amazon.com/dp/B0HFQRY41J">Buy on Amazon</a><a class="btn alt" href="#contact">Ask about bulk copies</a></div>
+  </div>
+</div></section>
+
+<section id="training" class="band alt-band"><div class="wrap">
+  <h2>Virtual training for the whole building</h2>
+  <p style="max-width:40em">An online professional development course that gets every adult in the school on the same page before the first booklet is opened.</p>
+  <span class="ph">Course modules below are suggestions to confirm with Taylor</span>
+  <div class="steps">
+    <div><b>Before</b>Roles, rosters, rooms and schedules that hold up when someone calls in sick.</div>
+    <div><b>Morning of</b>Check-in, materials, technology and the first ten minutes that set the tone.</div>
+    <div><b>During</b>Irregularities, accommodations, emergencies and when to stop the clock.</div>
+    <div><b>After</b>Collection, reporting, debriefs and what to change next year.</div>
+  </div>
+  <div class="btns"><a class="btn" href="#contact">Join the course waitlist</a></div>
+  <p style="font-size:14px;color:var(--muted)">Pricing and launch date to come.</p>
+</div></section>
+
+<section id="consulting" class="band"><div class="wrap">
+  <h2>Consulting for districts and leadership teams</h2>
+  <p style="max-width:40em">Customized support for school districts and leadership teams preparing for state assessments and national exams.</p>
+  <div class="grid3">
+    <div class="card"><div class="q"><i>A</i>Readiness review</div>A walk-through of your current testing plan, with a clear list of what to tighten before the window opens.</div>
+    <div class="card"><div class="q"><i>B</i>Leadership workshop</div>A working session with your principals and coordinators to build a shared playbook for test day.</div>
+    <div class="card"><div class="q"><i>C</i>Season-long partnership</div>Ongoing support from planning through debrief for districts that want a steady hand all season.</div>
+  </div>
+  <p><span class="ph">Package names are ideas; pricing on request</span></p>
+</div></section>
+
+<section id="podcast" class="band" style="padding-top:0"><div class="wrap pod">
+  <div>
+    <h2>Coming soon: the podcast</h2>
+    <p>Conversations, strategies and insights to help school leaders prepare their schools for the SAT, the ACT, state assessments and other standardized exams.</p>
+    <span class="ph">Working title idea: "Ready by Test Day"</span>
+    <div class="btns"><a class="btn" style="background:var(--y);color:#232323;border-color:var(--y)" href="#contact">Get notified at launch</a></div>
+  </div>
+  <div class="wave" aria-hidden="true" id="wave"></div>
+</div></section>
+
+<section id="contact" class="band alt-band"><div class="wrap contact">
+  <div>
+    <h2>Let's talk about your test day</h2>
+    <p>Tell Taylor a little about your school or district and what you are preparing for.</p>
+    <span class="ph">Contact email and phone to come</span>
+  </div>
+  <form id="f">
+    <label>Your name<input id="n" required autocomplete="name"></label>
+    <label>School or district<input id="s"></label>
+    <label>I'm interested in<select id="i"><option>The book</option><option>Virtual training</option><option>Consulting</option><option>The podcast</option></select></label>
+    <label>Message<textarea id="m" rows="4"></textarea></label>
+    <button>Send</button>
+    <p id="ok" role="status"></p>
+  </form>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Taylor Porter · The Test Day Crisis Guide</span><a href="../index.html">See other prototype directions</a></div></footer>
+
+<script>{
+const word=["R","E","A","D","Y"],opts=["A","B","C","D","E"],pick=[["R",2],["E",4],["A",0],["D",3],["Y",1]];
+document.getElementById('rows').innerHTML=pick.map(([l,k],r)=>`<div class="row"><span>${r+1}</span>${opts.map((o,j)=>`<div class="bub${j===k?' on':''}" style="animation-delay:${.3+r*.25}s">${j===k?l:o}</div>`).join('')}</div>`).join('');
+document.getElementById('wave').innerHTML=Array.from({length:22},(_,i)=>`<i style="height:${20+Math.round(80*Math.abs(Math.sin(i*1.7)))}%"></i>`).join('');
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').textContent='Thanks! This is a prototype, so the form is not connected yet.'});
+}</script>
+</body>
+</html>

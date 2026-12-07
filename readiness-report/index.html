@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Day Readiness Check</title>
+<meta name="claude:search" content="Prototype website for an education consulting brand built around the book The Test Day Crisis Guide. It opens with an interactive readiness checklist that scores a school's test-day preparation, then covers the book, an online training course, district consulting and an upcoming podcast. Ruled-table report style in stone, black and brick red.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: direct, credible, the trusted expert in the room
+   IDEA: a printed readiness report a district leader marks up with a pen
+   PICTURE: a large ruled checklist that scores your school live, verdict in the margin
+   COLOUR and TYPE: stone ground, black ink, brick red; Schibsted Grotesk
+   LAYOUT: table-led hero, then report-style sections with numbered rules */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--paper:light-dark(#fff,#211e1b);--ink:light-dark(#141210,#eeeae4);--r:#c8371e;--rl:light-dark(#c8371e,#ff7a5f);--muted:light-dark(#5d5750,#aaa198);--rule:light-dark(#141210,#eeeae4);--hair:light-dark(#cfc9c0,#3a3530)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;text-wrap:balance;margin:0 0 .4em;font-weight:900}
+h1{font-size:clamp(38px,5.6vw,64px)}h2{font-size:clamp(30px,3.8vw,44px)}h3{font-size:21px;font-weight:700}
+a{color:inherit}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}
+.wrap{max-width:1220px;margin:auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:3px solid var(--rule)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding:12px max(5vw,16px)}
+nav b{margin-inline-end:auto;font-weight:900;font-size:18px}
+nav b span{color:var(--rl)}
+nav a{text-decoration:none;font-weight:600;padding:8px 0}nav a:hover{color:var(--rl)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,label.chk:focus-within{outline:3px solid var(--r);outline-offset:3px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,56px);align-items:start}
+.lede{font-size:19px;max-width:30em}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--r);color:#fff;font-weight:700;text-decoration:none;border:2px solid var(--r)}
+.btn.o{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.ph{display:inline-block;border:1.5px dashed var(--rl);color:var(--rl);font-size:13px;font-weight:600;padding:2px 10px;margin:4px 0}
+.report{background:var(--paper);border-top:6px solid var(--rule);box-shadow:0 24px 40px -28px #0007}
+.report header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:18px 22px 12px;border-bottom:2px solid var(--rule)}
+.report header b{font-size:20px;font-weight:900}
+.report header span{color:var(--muted);font-size:14px}
+.rows{display:grid}
+label.chk{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 22px;border-bottom:1px solid var(--hair);cursor:pointer;min-height:52px}
+label.chk input{appearance:none;width:24px;height:24px;border:2px solid var(--ink);margin:0;display:grid;place-items:center;cursor:pointer}
+label.chk input:checked{background:var(--r);border-color:var(--r)}
+label.chk input:checked::after{content:"";width:6px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+label.chk small{color:var(--muted);font-size:13px;white-space:nowrap}
+.verdict{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;padding:20px 22px;background:light-dark(#f6f3ee,#1b1916)}
+.score{font-size:clamp(48px,6vw,72px);font-weight:900;line-height:1;color:var(--rl);white-space:nowrap}
+.meter{height:10px;background:var(--hair);margin-top:8px}.meter i{display:block;height:100%;background:var(--r);transition:width .4s}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}html{scroll-behavior:auto}}
+.sec{border-top:3px solid var(--rule);padding-top:22px;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.sec .lbl{font-weight:900;font-size:15px;color:var(--rl)}
+.book{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:36px;align-items:start}
+.cover{aspect-ratio:2/3;background:var(--r);color:#fff;padding:20px 18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:12px 12px 0 var(--ink)}
+.cover strong{font-size:26px;line-height:1.02;font-weight:900}
+.cover small{opacity:.85}
+table{width:100%;border-collapse:collapse;margin-top:10px;background:var(--paper)}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--hair);vertical-align:top}
+th{border-bottom:2px solid var(--rule);font-size:14px}
+td:first-child{font-weight:700}
+.pod{background:var(--ink);color:var(--bg);padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.pod .ph{border-color:#ff9a84;color:#ff9a84}
+.mic{display:flex;gap:6px;align-items:flex-end;height:110px}
+.mic i{flex:1;background:var(--r)}
+form{display:grid;gap:14px}
+label.f{font-weight:600;font-size:15px;display:grid;gap:6px}
+input.t,select,textarea{font:16px "Schibsted Grotesk",sans-serif;padding:12px 14px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);min-height:48px;border-radius:0}
+form button{font:700 16px "Schibsted Grotesk";min-height:48px;border:0;background:var(--r);color:#fff;cursor:pointer;justify-self:start;padding:0 28px}
+footer{border-top:3px solid var(--rule);padding:24px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+@media(max-width:860px){.top,.sec,.book,.pod{grid-template-columns:minmax(0,1fr)}.cover{max-width:200px}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--hair)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font-weight:600;color:var(--muted)}label.chk small{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Test Day <span>Crisis</span> Guide</b><a href="#check">Readiness check</a><a href="#book">Book</a><a href="#training">Training</a><a href="#consulting">Consulting</a><a href="#podcast">Podcast</a><a href="#contact">Contact</a></div></nav>
+
+<header class="band" id="check"><div class="wrap top">
+  <div>
+    <h1>Is your school ready for test day, or just scheduled for it?</h1>
+    <p class="lede">Take the two-minute readiness check. Taylor Porter works with school leaders and districts to close the gaps it finds, before the testing window opens.</p>
+    <div class="btns"><a class="btn" href="#consulting">Close the gaps with Taylor</a><a class="btn o" href="#book">Get the book</a></div>
+    <p><span class="ph">Checklist items are a draft for Taylor to edit</span></p>
+  </div>
+  <div class="report">
+    <header><b>Test day readiness check</b><span id="cnt">0 of 10 in place</span></header>
+    <div class="rows" id="rows"></div>
+    <div class="verdict"><div class="score" id="pct">0%</div><div><b id="vt">Start checking what's in place</b><div id="vd" style="color:var(--muted);font-size:15px">Your answers stay in this browser.</div><div class="meter"><i id="bar" style="width:0"></i></div></div></div>
+  </div>
+</div></header>
+
+<section id="book" class="band"><div class="wrap sec">
+  <div class="lbl">The book</div>
+  <div class="book">
+    <div class="cover" aria-label="Book cover placeholder"><small>Cover placeholder</small><strong>The Test Day Crisis Guide</strong><small>Taylor Porter</small></div>
+    <div>
+      <h2>A field manual for the people who run test day</h2>
+      <span class="ph">Placeholder description: swap in the official Amazon blurb</span>
+      <p><em>The Test Day Crisis Guide</em> is a resource for educators and school leaders. It is for the principal, the coordinator and the proctor who need to know what to do before, during and after the moments that test day throws at them.</p>
+      <div class="btns"><a class="btn" href="https://www.amazon.com/dp/B0HFQRY41J">Buy on Amazon</a><a class="btn o" href="#contact">Bulk orders for districts</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="training" class="band" style="padding-top:0"><div class="wrap sec">
+  <div class="lbl">Virtual training</div>
+  <div>
+    <h2>Professional development that gets the whole staff ready</h2>
+    <p>An online course to help schools prepare staff for testing, so readiness doesn't live in one person's head.</p>
+    <table class="stack"><thead><tr><th>Who</th><th>What they learn</th><th>Format</th></tr></thead><tbody>
+      <tr><td>Proctors and teachers</td><td>Procedures, irregularities and keeping the room calm</td><td>Short self-paced modules</td></tr>
+      <tr><td>Testing coordinators</td><td>Logistics, materials security, rosters and reporting</td><td>Modules plus templates</td></tr>
+      <tr><td>School leaders</td><td>Building the plan, the team and the culture around testing</td><td>Modules plus live session</td></tr>
+    </tbody></table>
+    <p><span class="ph">Course structure and pricing to confirm</span></p>
+  </div>
+</div></section>
+
+<section id="consulting" class="band" style="padding-top:0"><div class="wrap sec">
+  <div class="lbl">Consulting</div>
+  <div>
+    <h2>Customized support for districts and leadership teams</h2>
+    <p>For districts preparing for state assessments and national exams such as the SAT and ACT. Every engagement starts with where you are today.</p>
+    <table class="stack"><thead><tr><th>Engagement</th><th>What happens</th><th>Best for</th></tr></thead><tbody>
+      <tr><td>Readiness audit</td><td>Review of your testing plan with a written gap report</td><td>Schools new to a test or a platform</td></tr>
+      <tr><td>Leadership intensive</td><td>Working sessions that build one shared district playbook</td><td>Leadership teams and coordinators</td></tr>
+      <tr><td>Season partnership</td><td>Support from planning through the post-test debrief</td><td>Districts that want a steady hand all season</td></tr>
+    </tbody></table>
+    <p><span class="ph">Engagement names are ideas; pricing on request</span></p>
+  </div>
+</div></section>
+
+<section id="podcast" class="band" style="padding-top:0"><div class="wrap pod">
+  <div>
+    <h2>The podcast, coming soon</h2>
+    <p>Conversations, strategies and insights that help school leaders prepare their schools for the SAT, the ACT, state assessments and other standardized exams.</p>
+    <span class="ph">Launch date and guests to come</span>
+    <div class="btns"><a class="btn" href="#contact">Get launch updates</a></div>
+  </div>
+  <div class="mic" id="mic" aria-hidden="true"></div>
+</div></section>
+
+<section id="contact" class="band" style="padding-top:0"><div class="wrap sec">
+  <div class="lbl">Contact</div>
+  <div>
+    <h2>Send Taylor your readiness score</h2>
+    <p>Share your results and what's coming up, and Taylor will follow up about the best next step. <span class="ph">Contact email and phone to come</span></p>
+    <form id="f">
+      <label class="f">Name<input class="t" required autocomplete="name"></label>
+      <label class="f">School or district<input class="t"></label>
+      <label class="f">Interested in<select><option>Consulting</option><option>Virtual training</option><option>The book</option><option>The podcast</option></select></label>
+      <label class="f">Notes<textarea rows="4" id="notes"></textarea></label>
+      <button>Send</button><p id="ok" role="status"></p>
+    </form>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Taylor Porter · The Test Day Crisis Guide</span><a href="../index.html">See other prototype directions</a></div></footer>
+
+<script>{
+const Q=[["Every testing room has a named proctor and a backup","Staffing"],["Accommodations are matched to rooms and staff","Students"],["Materials have a secure check-out and return log","Security"],["Devices, chargers and network were tested this week","Technology"],["Proctors were trained on irregularities this season","Training"],["Staff know who to call, and how, when something goes wrong","Communication"],["There is a plan for late, absent and make-up students","Students"],["Families got clear, calm information about test day","Community"],["An emergency plan covers evacuations mid-session","Safety"],["A debrief is scheduled for after the window closes","Follow-up"]];
+const V=[[0,"Start checking what's in place","Your answers stay in this browser."],[1,"Significant gaps","Test day is scheduled, not yet ready. This is where consulting helps most."],[50,"Getting there","A solid base with a few gaps that can turn into crises on the day."],[80,"Nearly ready","Tighten the last pieces and train the whole staff."],[100,"Ready","Your plan covers the essentials. Keep it that way next season."]];
+const rows=document.getElementById('rows');let st=[];try{st=JSON.parse(localStorage.getItem('tdcg-check')||'[]')}catch(e){}
+rows.innerHTML=Q.map(([q,c],i)=>`<label class="chk"><input type="checkbox" id="q${i}" ${st[i]?'checked':''}><span>${q}</span><small>${c}</small></label>`).join('');
+function upd(){const v=Q.map((_,i)=>document.getElementById('q'+i).checked),n=v.filter(Boolean).length,p=Math.round(n/Q.length*100);
+document.getElementById('cnt').textContent=n+' of '+Q.length+' in place';document.getElementById('pct').textContent=p+'%';document.getElementById('bar').style.width=p+'%';
+const d=[...V].reverse().find(x=>p>=x[0]);document.getElementById('vt').textContent=d[1];document.getElementById('vd').textContent=d[2];
+document.getElementById('notes').placeholder='My readiness score: '+p+'%';try{localStorage.setItem('tdcg-check',JSON.stringify(v))}catch(e){}}
+rows.addEventListener('change',upd);upd();
+document.getElementById('mic').innerHTML=Array.from({length:24},(_,i)=>`<i style="height:${15+Math.round(85*Math.abs(Math.sin(i*.9)*Math.cos(i*.33)))}%"></i>`).join('');
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').textContent='Thanks! This is a prototype, so the form is not connected yet.'});
+}</script>
+<script>for(const c of document.querySelectorAll('.stack td')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}</script>
+</body>
+</html>
