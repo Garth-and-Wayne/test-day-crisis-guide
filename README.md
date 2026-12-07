@@ -8,9 +8,8 @@ Static prototype site for Taylor Porter's consulting brand. No build step: plain
 - `readiness-report/` — stone and brick-red report with a live readiness checklist
 
 ## Placeholders still to fill
-- Real book cover image and the official Amazon description
-- Taylor's photo: save it as `img/taylor.jpg` and every About section picks it up
-- Taylor's bio for the About section
+- Top half of the back-cover blurb
+- Front cover image (back-cover photo and bio are in)
 - Course modules, prices and launch date
 - Consulting package names and pricing
 - Podcast name, launch date and guests
