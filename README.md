@@ -2,7 +2,8 @@
 
 Static prototype site for Taylor Porter's consulting brand. No build step: plain HTML and CSS, ready for GitHub Pages.
 
-- `index.html` — chooser page linking the three directions
+- `index.html` — home page (Porter Leadership Group, Command Center design)
+- `directions.html` — chooser page linking the three directions
 - `bubble-sheet/` — upbeat, pencil-yellow answer-sheet look
 - `command-center/` — slate-blue countdown and test-season timeline
 - `readiness-report/` — stone and brick-red report with a live readiness checklist
