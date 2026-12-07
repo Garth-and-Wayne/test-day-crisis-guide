@@ -114,17 +114,62 @@ nav a:hover{color:var(--c)}
 .pic{border-radius:0}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline-color:var(--acc)}
 input,select,textarea{border-radius:0}
+/* Engagement additions */
+.bookcard{display:inline-flex;gap:14px;align-items:center;margin-top:28px;padding:10px 18px 10px 10px;background:#ffffff14;border:1px solid #ffffff2e;text-decoration:none;color:#fff;transition:background .2s}
+.bookcard:hover{background:#ffffff26}
+.bookcard img{width:56px;height:auto;box-shadow:0 8px 16px -6px #000a}
+.bookcard b{display:block;font-family:"Anton SC",Impact,sans-serif;font-weight:400;font-size:18px;letter-spacing:.02em}
+.bookcard span{font-size:14px;color:#cfd6ea}
+.simband{background:#000;color:#fff}
+.simband .sub{color:#cfd6ea;font-size:18px;margin-top:0}
+.sim{margin-top:24px;background:#141414;border:1px solid #333;padding:clamp(20px,4vw,40px)}
+.sim .meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:#cfd6ea}
+.sim .meta b{color:var(--c);font-weight:700}
+.dots{display:flex;gap:6px}.dots i{width:28px;height:6px;background:#333}.dots i.d{background:var(--c)}
+.sim h3{font-family:"Anton SC",Impact,sans-serif;font-weight:400;font-size:clamp(24px,3vw,34px);line-height:1.15;margin:18px 0 20px;letter-spacing:.01em}
+.opts{display:grid;gap:10px}
+.opts button{all:unset;box-sizing:border-box;display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:2px solid #3a3a3a;cursor:pointer;font:16px/1.45 Arial,sans-serif;min-height:52px;transition:border-color .15s,background .15s}
+.opts button:hover:not(:disabled),.opts button:focus-visible{border-color:var(--c)}
+.opts button:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.opts button i{flex:none;width:28px;height:28px;display:grid;place-items:center;border:2px solid #666;font-style:normal;font-weight:700;font-size:14px}
+.opts button.ok{border-color:var(--c);background:#f7de0514}.opts button.ok i{background:var(--c);border-color:var(--c);color:#000}
+.opts button.no{border-color:#7a3b3b;background:#7a3b3b22}
+.opts button:disabled{cursor:default}
+.fb{margin-top:18px;padding:16px 18px;border-left:4px solid var(--c);background:#1d1d1d}
+.fb b{color:var(--c)}
+.simnav{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.simband .fine{color:#8a93ad;font-size:13px;margin-top:14px}
+.end{text-align:center;padding:12px 0}
+.end .big{font-family:"Anton SC",Impact,sans-serif;font-size:clamp(56px,9vw,96px);color:var(--c);line-height:1}
+.end .btns{justify-content:center}
+.chk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,64px);align-items:start}
+.score{background:var(--s);color:#fff;padding:24px;margin-top:20px;position:sticky;top:90px}
+.score b{display:block;font-family:"Anton SC",Impact,sans-serif;font-weight:400;font-size:clamp(56px,7vw,84px);line-height:1;color:var(--c)}
+.score span{display:block;font-weight:700;font-size:18px;margin-top:6px}
+.score small{display:block;color:#cfd6ea;font-size:14px;margin-top:8px}
+.meter{height:10px;background:#ffffff22;margin-top:12px}.meter i{display:block;height:100%;width:0;background:var(--c);transition:width .4s}
+.list{border-top:4px solid var(--ink)}
+.list label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line);cursor:pointer;min-height:54px;font-weight:400}
+.list input{appearance:none;width:26px;height:26px;border:2px solid var(--ink);margin:0;display:grid;place-items:center;cursor:pointer;min-height:0;padding:0;background:transparent}
+.list input:checked{background:var(--c);border-color:#000}
+.list input:checked::after{content:"";width:6px;height:12px;border:solid #000;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
+.mbar{display:none}
+@media(max-width:820px){.chk{grid-template-columns:minmax(0,1fr)}.score{position:static}}
+@media(max-width:600px){.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9;justify-content:center;align-items:center;min-height:56px;background:var(--c);color:#000;text-decoration:none;font-family:"Anton SC",Impact,sans-serif;font-size:18px;letter-spacing:.04em;transition:transform .3s}.mbar.hide{transform:translateY(100%)}body{padding-bottom:56px}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.meter i,.mbar{transition:none}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Porter Leadership Group</b><a href="#event">Event</a><a href="#book">Book</a><a href="#services">Workshops</a><a href="#about">About</a><a href="#podcast">Podcast</a><a href="#contact">Contact</a></div></nav>
+<nav><div class="wrap"><b>Porter Leadership Group</b><a href="#sim">Scenarios</a><a href="#event">Event</a><a href="#book">Book</a><a href="#services">Workshops</a><a href="#check">Readiness</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
 
 <header class="hero band"><div class="wrap">
   <div>
     <h1>Great test days don't happen by accident.</h1>
     <p class="tagline">No panic. Just protocol.</p>
     <p class="lede">Porter Leadership Group helps K–12 school and district leaders turn test administrator training into real-world readiness, so test day runs on a plan instead of on adrenaline.</p>
-    <div class="btns"><a class="btn" href="#contact">Book a Game Plan Session</a><a class="btn ghost" href="#book">Get the book</a></div>
+    <div class="btns"><a class="btn" href="#contact">Book a Game Plan Session</a><a class="btn ghost" href="#sim">Try a crisis scenario</a></div>
+    <a class="bookcard" href="#book"><img src="../img/cover.jpg" alt="" width="56" height="80"><span><b>The Test Day Crisis Guide</b>Paperback, hardcover and Kindle</span></a>
   </div>
   <div class="ring" role="img" aria-label="A countdown ring showing the phases of test season">
     <svg viewBox="0 0 200 200" id="rs"></svg>
@@ -134,6 +179,13 @@ input,select,textarea{border-radius:0}
 
 <div class="pillars"><div class="wrap"><div><b>Prepare</b> for the predictable</div><div><b>Practice</b> for the unexpected</div><div><b>Execute</b> with confidence</div></div></div>
 
+<section id="sim" class="band simband"><div class="wrap">
+  <h2>What would you do?</h2>
+  <p class="sub">Five real test day moments. Pick your move and see how it plays out.</p>
+  <div class="sim" id="simbox" aria-live="polite"></div>
+  <p class="fine">Sample scenarios for illustration. Always follow your state's and your test vendor's official procedures.</p>
+</div></section>
+
 <section id="event" class="band"><div class="wrap ev">
   <div class="date" aria-hidden="true"><span>Jan</span><b>23</b><span>2027</span></div>
   <div>
@@ -142,6 +194,15 @@ input,select,textarea{border-radius:0}
     <p>Saturday, January 23, 2027 · 4–7 PM ET<br>Ziegler Auditorium, Thomas More University, Crestview Hills, Kentucky</p>
     <div class="btns"><a class="btn" href="https://www.eventbrite.com/e/2005923691760">Reserve your free ticket</a></div>
   </div>
+</div></section>
+
+<section id="check" class="band"><div class="wrap chk">
+  <div>
+    <h2>How ready is your school?</h2>
+    <p>Check off what's already in place. Your score updates as you go, and you can send it to Taylor with your Game Plan Session request.</p>
+    <div class="score"><b id="pct">0%</b><span id="vt">Start checking what's in place</span><div class="meter"><i id="bar"></i></div><small id="vd">Your answers stay in this browser.</small></div>
+  </div>
+  <div class="list" id="ck"></div>
 </div></section>
 
 <section id="season" class="band tl"><div class="wrap">
@@ -199,12 +260,13 @@ input,select,textarea{border-radius:0}
     <label>I'm interested in<select><option>A Game Plan Session</option><option>A workshop for my staff</option><option>Speaking at an event</option><option>A bulk or district book order</option><option>The podcast</option></select></label>
     <label>Role<select><option>Principal or assistant principal</option><option>Testing coordinator</option><option>District leader</option><option>Teacher</option><option>Other</option></select></label>
     <label>Next test window<input placeholder="For example, April state assessments"></label>
-    <label>What would help most?<textarea rows="4"></textarea></label>
+    <label>What would help most?<textarea rows="4" id="notes"></textarea></label>
     <button>Send</button><p id="ok" role="status"></p>
   </form>
 </div></section>
 
 <footer><div class="wrap"><span>© 2026 Porter Leadership Group · <a href="mailto:taylor@porterleadershipgroup.com">taylor@porterleadershipgroup.com</a></span><a href="../directions.html">See other prototype directions</a></div></footer>
+<a class="mbar" id="mbar" href="#contact">Book a Game Plan Session</a>
 
 <script>{
 const P=[
@@ -222,6 +284,25 @@ const rs=document.getElementById('rs'),R=72,C=2*Math.PI*R,seg=C/5,gap=6;
 rs.innerHTML=`<circle cx="100" cy="100" r="${R}" fill="none" stroke="#ffffff14" stroke-width="14"/>`+P.map((p,i)=>`<circle cx="100" cy="100" r="${R}" fill="none" stroke="${i===0?'#f7de05':'#ffffff55'}" stroke-width="14" stroke-dasharray="${seg-gap} ${C}" stroke-dashoffset="${-i*seg}" transform="rotate(-90 100 100)" stroke-linecap="round"/>`).join('')+P.map((p,i)=>{const a=(i+.5)/5*2*Math.PI-Math.PI/2;return `<text x="${100+(R+19)*Math.cos(a)}" y="${100+(R+19)*Math.sin(a)+3}" fill="#cfe0ee" font-size="8.5" font-weight="600" text-anchor="middle" font-family="Sora">${p.w}</text>`}).join('');
 {const ev=new Date(2027,0,23),t=new Date();t.setHours(0,0,0,0);const d=Math.round((ev-t)/864e5);if(d>0){document.getElementById('days').textContent=d;document.getElementById('dl').textContent=d===1?'day until Beyond the Test':'days until Beyond the Test'}}
 document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').textContent='Thanks! This is a prototype, so the form is not connected yet.'});
-}</script>
+}
+{const SC=[{"k": "Technology", "q": "Twenty minutes into an online test, half the devices in Room 12 freeze.", "o": [["Have students restart their devices and keep going on their own.", 0, "Restarting without guidance can lose responses or break security rules. Students shouldn't be troubleshooting during a secure test."], ["Pause, keep students seated and quiet, note the time and devices, and bring in the testing coordinator to follow the vendor's and state's procedures.", 1, "That's it. Protect the testing environment first, document what happened, then follow the official recovery process."], ["Send everyone back to class and plan to retest another day.", 0, "Ending the session on your own can create a testing irregularity. Rescheduling is a call for the coordinator under the official procedures."]]}, {"k": "Safety", "q": "The fire alarm goes off in the middle of a timed section.", "o": [["Ask students to finish the question they're on, then evacuate.", 0, "Safety always comes first. No test question is worth a delay in evacuating."], ["Collect every booklet one by one before anyone leaves the room.", 0, "Collecting materials slows the evacuation. Securing materials matters, but never at the expense of student safety."], ["Evacuate right away with the roster, secure the room as you leave if you can, and write down the exact time testing stopped.", 1, "Right. Get everyone out safely, account for every student, then document so the coordinator can handle the irregularity."]]}, {"k": "Accommodations", "q": "A student with an extended-time accommodation is seated in a standard room as testing is about to start.", "o": [["Let them start now and sort out the accommodation afterwards.", 0, "An accommodation missed during testing usually can't be fixed afterwards, and it can affect the student's score and rights."], ["Before testing begins, move the student to the correct setting and let the coordinator know.", 1, "Yes. Catch it before the clock starts, and record the change so the accommodation is delivered as planned."], ["Tell the student to work quickly and do their best.", 0, "That denies a required accommodation. Matching accommodations to rooms and staff ahead of time prevents this moment."]]}, {"k": "Proctors", "q": "A proctor realizes they read the directions for the wrong section.", "o": [["Stop, report it to the testing coordinator right away, and document exactly what happened.", 1, "Exactly. Quick, honest reporting turns a mistake into a manageable irregularity instead of a bigger problem later."], ["Quietly correct it and say nothing, since no harm was done.", 0, "Unreported mistakes damage trust when they surface later, and they often do. Reporting protects the proctor and the school."], ["Ignore it. Most students probably weren't listening anyway.", 0, "Directions affect how students test. It needs to be reported and handled under the official procedures."]]}, {"k": "Families", "q": "A parent arrives at the front office demanding to pull their child out mid-test.", "o": [["Walk the parent straight to the testing room to get their child.", 0, "Interrupting a testing room affects every student in it. Keep the conversation away from testing areas."], ["Listen calmly away from the testing area, follow your district's policy with the coordinator, and document the outcome.", 1, "Right. A calm, policy-based response protects the student, the other test takers and the school."], ["Tell the parent they have to wait until testing ends, no exceptions.", 0, "A flat refusal can escalate things. Families deserve a clear, respectful explanation based on your actual policy."]]}],box=document.getElementById('simbox');let i=0,score=0;
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function dots(){return '<div class="dots">'+SC.map((_,j)=>'<i class="'+(j<i?'d':'')+'"></i>').join('')+'</div>'}
+function show(){if(i>=SC.length){box.innerHTML='<div class="end"><div class="big">'+score+' / '+SC.length+'</div><h3>'+(score===SC.length?'You run a calm test day.':score>=3?'Solid instincts, with a few gaps.':'Test day could catch your team off guard.')+'</h3><p>These are the moments <em>The Test Day Crisis Guide</em> prepares school leaders and proctors for.</p><div class="btns"><a class="btn" href="#contact">Book a Game Plan Session</a><a class="btn ghost" href="#book">Get the book</a><button class="btn ghost" id="again" type="button">Try again</button></div></div>';document.getElementById('again').onclick=()=>{i=0;score=0;show()};return}
+const s=SC[i];box.innerHTML='<div class="meta"><span>Scenario '+(i+1)+' of '+SC.length+' · <b>'+esc(s.k)+'</b></span>'+dots()+'</div><h3>'+esc(s.q)+'</h3><div class="opts">'+s.o.map((o,j)=>'<button type="button" data-j="'+j+'"><i>'+'ABC'[j]+'</i><span>'+esc(o[0])+'</span></button>').join('')+'</div><div id="fbx"></div>'}
+box.addEventListener('click',e=>{const b=e.target.closest('.opts button');if(b&&!b.disabled){const s=SC[i],o=s.o[+b.dataset.j];if(o[1])score++;
+box.querySelectorAll('.opts button').forEach((x,j)=>{x.disabled=true;if(s.o[j][1])x.classList.add('ok')});if(!o[1])b.classList.add('no');
+document.getElementById('fbx').innerHTML='<div class="fb"><b>'+(o[1]?'Good call. ':'Not quite. ')+'</b>'+esc(o[2])+'</div><div class="simnav"><button class="btn" type="button" id="nx">'+(i===SC.length-1?'See my score':'Next scenario')+'</button></div>';document.getElementById('nx').focus();return}
+if(e.target.id==='nx'){i++;show();box.scrollIntoView({block:'nearest'})}});show();}
+{const CK=["Every testing room has a named proctor and a backup", "Accommodations are matched to rooms and staff", "Materials have a secure check-out and return log", "Devices, chargers and network were tested this week", "Proctors were trained on irregularities this season", "Staff know who to call, and how, when something goes wrong", "There is a plan for late, absent and make-up students", "Families got clear, calm information about test day", "An emergency plan covers evacuations mid-session", "A debrief is scheduled for after the window closes"],V=[[0,"Start checking what's in place","Your answers stay in this browser."],[1,"Significant gaps","Test day is scheduled, not yet ready. A Game Plan Session is the place to start."],[50,"Getting there","A solid base with a few gaps that can turn into crises on the day."],[80,"Nearly ready","Tighten the last pieces and train the whole staff."],[100,"Ready","Your plan covers the essentials. Keep it that way next season."]];
+const ck=document.getElementById('ck');let st=[];try{st=JSON.parse(localStorage.getItem('plg-check')||'[]')}catch(e){}
+ck.innerHTML=CK.map((q,j)=>'<label><input type="checkbox" id="c'+j+'"'+(st[j]?' checked':'')+'><span>'+q+'</span></label>').join('');
+function upd(){const v=CK.map((_,j)=>document.getElementById('c'+j).checked),n=v.filter(Boolean).length,p=Math.round(n/CK.length*100);
+document.getElementById('pct').textContent=p+'%';document.getElementById('bar').style.width=p+'%';const d=[...V].reverse().find(x=>p>=x[0]);
+document.getElementById('vt').textContent=d[1];document.getElementById('vd').textContent=d[2];const nt=document.getElementById('notes');if(nt)nt.placeholder='Our readiness score: '+p+'% ('+n+' of '+CK.length+' in place)';try{localStorage.setItem('plg-check',JSON.stringify(v))}catch(e){}}
+ck.addEventListener('change',upd);upd();}
+{if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const els=document.querySelectorAll('section .wrap,.pillars .wrap');els.forEach(e=>e.classList.add('rv'));const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});els.forEach(e=>io.observe(e))}
+const mb=document.getElementById('mbar'),ct=document.getElementById('contact');if('IntersectionObserver' in window){const io2=new IntersectionObserver(es=>es.forEach(x=>mb.classList.toggle('hide',x.isIntersecting)),{threshold:.1});io2.observe(ct)}}
+</script>
 </body>
 </html>
